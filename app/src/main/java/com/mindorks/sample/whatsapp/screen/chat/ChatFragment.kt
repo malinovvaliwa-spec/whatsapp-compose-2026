@@ -4,38 +4,46 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
-import com.mindorks.sample.whatsapp.data.local.addChat
-import com.mindorks.sample.whatsapp.data.model.User
-import com.mindorks.sample.whatsapp.screen.chat.ui.ChatScreenView
-import com.mindorks.sample.whatsapp.ui.WhatsAppTheme
+import androidx.fragment.app.activityViewModels
+import androidx.navigation.fragment.findNavController
+import com.mindorks.sample.whatsapp.R
+import com.mindorks.sample.whatsapp.ui.FakeChatTheme
 
-@ExperimentalFoundationApi
+/** Hosts the Fake Chat editor. This is the navigation start destination. */
 class ChatFragment : Fragment() {
+
+    private val viewModel by activityViewModels<FakeChatViewModel>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-
-        val userName = arguments?.getString("userName") ?: ""
-        val userImage = arguments?.getString("userImage") ?: ""
+    ): View {
+        val userName = arguments?.getString("userName")
+        if (savedInstanceState == null && !userName.isNullOrBlank()) {
+            viewModel.applyContact(userName)
+        }
 
         return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                WhatsAppTheme {
-                    ChatScreenView(User(2, userName, userImage), {
-                        requireActivity().onBackPressed()
-                    }) { message ->
-                        if (message.isNotEmpty()) {
-                            addChat(message)
-                        }
-                    }
+                FakeChatTheme {
+                    FakeChatRoute(
+                        viewModel = viewModel,
+                        onBack = { openContacts() }
+                    )
                 }
             }
+        }
+    }
+
+    private fun openContacts() {
+        val nav = findNavController()
+        if (nav.currentDestination?.id == R.id.chatFragment) {
+            nav.navigate(R.id.action_chatFragment_to_mainFragment)
         }
     }
 }

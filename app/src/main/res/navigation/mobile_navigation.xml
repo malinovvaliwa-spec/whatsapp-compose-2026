@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<navigation xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<navigation xmlns:android="http://<scrubbed-url-domain>/apk/res/android"
+    xmlns:app="http://<scrubbed-url-domain>/apk/res-auto"
     android:id="@+id/mobile_navigation.xml"
-    app:startDestination="@id/splashFragment">
+    app:startDestination="@id/chatFragment">
+
+    <!-- Fake Chat editor: the app opens here. -->
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.mindorks.sample.whatsapp.screen.chat.ChatFragment"
+        android:label="fragment_chat">
+
+        <action
+            android:id="@+id/action_chatFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/splashFragment"
@@ -15,6 +26,7 @@
 
     </fragment>
 
+    <!-- Contact picker (kept from the original app). Picking a contact replaces the editor's contact. -->
     <fragment
         android:id="@+id/mainFragment"
         android:name="com.mindorks.sample.whatsapp.screen.main.MainFragment"
@@ -22,7 +34,9 @@
 
         <action
             android:id="@+id/action_mainFragment_to_chatFragment"
-            app:destination="@id/chatFragment">
+            app:destination="@id/chatFragment"
+            app:popUpTo="@id/chatFragment"
+            app:popUpToInclusive="true">
 
             <argument
                 android:name="userName"
@@ -34,9 +48,4 @@
         </action>
 
     </fragment>
-
-    <fragment
-        android:id="@+id/chatFragment"
-        android:name="com.mindorks.sample.whatsapp.screen.chat.ChatFragment"
-        android:label="fragment_chat" />
 </navigation>
