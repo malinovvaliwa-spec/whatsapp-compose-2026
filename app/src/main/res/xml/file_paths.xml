@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Chat images (gallery copies, camera photos) and API < 29 fallbacks. -->
+    <files-path name="files" path="." />
+    <cache-path name="cache" path="." />
+    <!-- Exports on API < 29: Android/data/<pkg>/files/Pictures|Movies/FakeChat -->
+    <external-files-path name="exports" path="." />
+</paths>

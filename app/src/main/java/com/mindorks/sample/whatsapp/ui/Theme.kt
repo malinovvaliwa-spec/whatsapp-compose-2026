@@ -31,11 +31,34 @@ private val LightColorPalette = lightColors(
     onSurface = WhatsAppLightText
 )
 
+private val FakeChatPalette = darkColors(
+    primary = FakeChatColors.Accent,
+    primaryVariant = FakeChatColors.Accent,
+    secondary = FakeChatColors.Accent,
+    background = FakeChatColors.Background,
+    surface = FakeChatColors.Header,
+    onPrimary = Color.White,
+    onSecondary = Color.White,
+    onBackground = FakeChatColors.TextPrimary,
+    onSurface = FakeChatColors.TextPrimary
+)
+
 @Composable
 fun WhatsAppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colors = if (darkTheme) DarkColorPalette else LightColorPalette
     MaterialTheme(
         colors = colors,
+        typography = typography,
+        shapes = shapes,
+        content = content
+    )
+}
+
+/** Always-dark WhatsApp Android look used by the Fake Chat editor. */
+@Composable
+fun FakeChatTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colors = FakeChatPalette,
         typography = typography,
         shapes = shapes,
         content = content
