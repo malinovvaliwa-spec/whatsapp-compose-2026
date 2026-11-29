@@ -162,7 +162,7 @@ fun ChatHeader(
             DropdownMenu(
                 expanded = menuOpen && editable,
                 onDismissRequest = { menuOpen = false },
-                modifier = Modifier.background(FakeChatColors.ChatHeader)
+                modifier = Modifier.background(FakeChatColors.Menu)
             ) {
                 ChatMenuAction.values().forEach { action ->
                     DropdownMenuItem(onClick = {
