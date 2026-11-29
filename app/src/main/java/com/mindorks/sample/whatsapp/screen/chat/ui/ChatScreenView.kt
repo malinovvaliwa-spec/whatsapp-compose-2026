@@ -49,7 +49,12 @@ fun ChatScreen(
             .background(FakeChatColors.Background)
     ) {
         Column(Modifier.fillMaxSize()) {
-            PhoneStatusBar(clock = state.clock, editable = editable, onClockClick = onClockClick)
+            PhoneStatusBar(
+                clock = state.clock,
+                editable = editable,
+                onClockClick = onClockClick,
+                background = FakeChatColors.ChatHeader
+            )
             ChatHeader(
                 profile = state.profile,
                 editable = editable,

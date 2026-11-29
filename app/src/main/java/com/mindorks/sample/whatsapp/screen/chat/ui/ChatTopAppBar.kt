@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,11 +53,16 @@ enum class ChatMenuAction(val label: String) {
 
 /** Fake phone status bar: editable clock on the left, signal / wifi / battery on the right. */
 @Composable
-fun PhoneStatusBar(clock: String, editable: Boolean, onClockClick: () -> Unit) {
+fun PhoneStatusBar(
+    clock: String,
+    editable: Boolean,
+    onClockClick: () -> Unit,
+    background: Color = FakeChatColors.ChatHeader
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(FakeChatColors.Header)
+            .background(background)
             .height(26.dp)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -101,7 +107,7 @@ fun ChatHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(FakeChatColors.Header)
+            .background(FakeChatColors.ChatHeader)
             .height(58.dp)
             .padding(end = 2.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -156,7 +162,7 @@ fun ChatHeader(
             DropdownMenu(
                 expanded = menuOpen && editable,
                 onDismissRequest = { menuOpen = false },
-                modifier = Modifier.background(FakeChatColors.Header)
+                modifier = Modifier.background(FakeChatColors.ChatHeader)
             ) {
                 ChatMenuAction.values().forEach { action ->
                     DropdownMenuItem(onClick = {
