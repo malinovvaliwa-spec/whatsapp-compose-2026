@@ -32,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -139,7 +138,7 @@ fun ChatInputBar(
                     DropdownMenu(
                         expanded = attachMenuOpen,
                         onDismissRequest = { attachMenuOpen = false },
-                        modifier = Modifier.background(FakeChatColors.Header)
+                        modifier = Modifier.background(FakeChatColors.Menu)
                     ) {
                         DropdownMenuItem(onClick = {
                             attachMenuOpen = false
@@ -180,14 +179,14 @@ fun ChatInputBar(
                     Icon(
                         painter = painterResource(id = R.drawable.ic_send),
                         contentDescription = "Send",
-                        tint = Color.White,
+                        tint = FakeChatColors.OnAccent,
                         modifier = Modifier.size(22.dp)
                     )
                 } else {
                     Icon(
                         imageVector = Icons.Filled.Mic,
                         contentDescription = "Voice message",
-                        tint = Color.White
+                        tint = FakeChatColors.OnAccent
                     )
                 }
             }
@@ -199,7 +198,7 @@ fun ChatInputBar(
 private fun SendAsPill(label: String, selected: Boolean, onClick: () -> Unit) {
     Text(
         text = label,
-        color = if (selected) Color.White else FakeChatColors.TextSecondary,
+        color = if (selected) FakeChatColors.OnAccent else FakeChatColors.TextSecondary,
         fontSize = 13.sp,
         fontWeight = FontWeight.Medium,
         modifier = Modifier
